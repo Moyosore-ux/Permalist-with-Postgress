@@ -1,9 +1,12 @@
 import express from "express";
 import bodyParser from "body-parser";
 import pg from "pg";
+import ejs from "ejs";
 import "dotenv/config";
 
 const app = express();
+app.engine("ejs", ejs.__express);
+app.set("view engine", "ejs");
 const port = process.env.PORT || 3000;
 
 const db = new pg.Client({
